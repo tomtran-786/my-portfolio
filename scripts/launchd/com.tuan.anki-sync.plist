@@ -6,7 +6,7 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>/Users/tranvomanhtuan/my-portfolio/scripts/daily-anki-push.sh</string>
+    <string>/Users/tranvomanhtuan/my-portfolio-sync/scripts/daily-anki-push.sh</string>
   </array>
   <key>StartCalendarInterval</key>
   <dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>0</integer></dict>

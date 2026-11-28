@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-28T04:00:38.072Z",
+  "lastUpdated": "2026-11-28T08:10:11.833Z",
   "dailyCounts": {
     "2025-06-25": 79,
     "2025-06-26": 307,
@@ -183,15 +183,16 @@
     "2026-11-24": 33,
     "2026-11-25": 110,
     "2026-11-26": 82,
-    "2026-11-27": 87
+    "2026-11-27": 87,
+    "2026-11-28": 59
   },
   "stats": {
-    "currentStreak": 7,
+    "currentStreak": 8,
     "longestStreak": 43,
-    "totalReviews": 16623,
-    "totalDays": 183,
-    "totalCardsStudied": 2507,
+    "totalReviews": 16682,
+    "totalDays": 184,
+    "totalCardsStudied": 2525,
     "firstStudyDate": "2025-06-25",
-    "lastStudyDate": "2026-11-27"
+    "lastStudyDate": "2026-11-28"
   }
 }

@@ -46,6 +46,7 @@ export const projects = [
     id: 1,
     category: 'Investment Analysis',
     featured: true,
+    mark: 'Recommended for AGBA 2026 Proceedings',
     title: 'Unpacking the "Black Box": The Multidimensional Impact of Institutional Quality on Bilateral Services Trade',
     desc: 'This paper examines the impact of institutional quality and cultural distance on global services trade within a gravity model framework.',
     image: "/projects/research.png",
@@ -200,6 +201,16 @@ function ToolTag({ tag }) {
   )
 }
 
+// Nhãn thành tựu của dự án (project.mark), chỉ hiện khi dự án có.
+function ProjectMark({ mark }) {
+  return (
+    <span className="tag pf-project-mark">
+      <i className="ti ti-award" aria-hidden="true" />
+      {mark}
+    </span>
+  )
+}
+
 // Card với hover state nội bộ
 function ProjectCard({ proj, index, onClick }) {
   const [hovered, setHovered] = useState(false)
@@ -222,7 +233,7 @@ function ProjectCard({ proj, index, onClick }) {
       role="button"
       tabIndex={0}
       aria-haspopup="dialog"
-      aria-label={`View details for ${proj.title}`}
+      aria-label={`View details for ${proj.title}${proj.mark ? `. ${proj.mark}` : ''}`}
       className="pf-project-card"
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
@@ -270,6 +281,8 @@ function ProjectCard({ proj, index, onClick }) {
 
       {/* Content */}
       <div style={{ padding: '1rem 1.2rem 1.2rem', display: 'flex', flex: 1, flexDirection: 'column' }}>
+        {proj.mark && <ProjectMark mark={proj.mark} />}
+
         {/* Title đổi màu xanh brand khi hover */}
         <h3 style={{
           fontSize: 'var(--fs-h3)', fontWeight: 700,
@@ -445,12 +458,15 @@ export default function Projects() {
 
               {/* Modal content */}
               <div style={{ padding: '1.5rem 2rem 2rem' }}>
-                <div style={{
-                  display: 'inline-block', background: 'var(--pf-brand)', color: 'var(--pf-on-brand)',
-                  fontSize: 'var(--fs-label)', fontWeight: 600, padding: '2px 10px',
-                  borderRadius: 'var(--r-sm)', marginBottom: '0.8rem',
-                }}>
-                  {selected.category}
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: '0.8rem' }}>
+                  <div style={{
+                    background: 'var(--pf-brand)', color: 'var(--pf-on-brand)',
+                    fontSize: 'var(--fs-label)', fontWeight: 600, padding: '2px 10px',
+                    borderRadius: 'var(--r-sm)',
+                  }}>
+                    {selected.category}
+                  </div>
+                  {selected.mark && <ProjectMark mark={selected.mark} />}
                 </div>
 
                 <h3 style={{ fontSize: 'var(--fs-modal-title)', fontWeight: 700, color: 'var(--pf-ink)', marginBottom: '0.6rem', lineHeight: 1.4 }}>

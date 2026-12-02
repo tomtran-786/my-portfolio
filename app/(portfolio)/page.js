@@ -18,6 +18,7 @@ const HeroLottie = dynamic(() => import('@/app/components/HeroLottie'), { ssr: f
 
 const ROLES = [
   'Finance and investment analysis',
+  'Recommended for AGBA Proceedings',
   'Data-driven strategy',
   'Python and SQL modeling',
   'Business intelligence',

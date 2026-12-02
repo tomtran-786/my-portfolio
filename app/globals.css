@@ -881,6 +881,16 @@ html[data-color-mode='dark'] .theme-toggle-sun {
   gap: 1.5rem;
 }
 
+.pf-project-mark {
+  align-self: flex-start;
+  border: 1px solid var(--pf-border-strong);
+  font-weight: 600;
+}
+
+.pf-project-card .pf-project-mark {
+  margin-bottom: var(--sp-2);
+}
+
 .pf-project-evidence {
   align-items: center;
   color: var(--c-text-2);

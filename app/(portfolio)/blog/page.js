@@ -5,7 +5,7 @@ import GoToTop from '@/app/components/Gototop'
 
 export const metadata = {
   title: 'Blog | Tom Tran',
-  description: 'Notes and stories from studying in Taiwan.',
+  description: 'Notes on research and on studying in Taiwan.',
 }
 
 export default async function BlogIndexPage() {
@@ -17,7 +17,7 @@ export default async function BlogIndexPage() {
         <div className="pf-section-heading">
           <h1 className="pf-section-title" style={{ fontWeight: 700, display: 'block' }}>Blog</h1>
           <p className="pf-section-subtitle pf-section-context" style={{ fontWeight: 500 }}>
-            Notes and stories from studying in Taiwan
+            Notes on research and on studying in Taiwan
           </p>
         </div>
 

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import TiltCard from './TiltCard'
 
 // Cùng pattern stagger/fadeUp đã dùng ở CoursesSection và TestimonialsSection
@@ -20,11 +20,27 @@ const pageVariants = {
 
 const cardVariants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.34, 1.56, 0.64, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
   exit: { opacity: 0 },
 }
 
 export const certs = [
+  {
+    id: 1,
+    name: 'Financial Modelling in Excel',
+    issuer: 'DataCamp',
+    date: '2026',
+    image: '/certifications/financial-modeling-in-excel.png',
+    link: 'https://www.datacamp.com/completed/statement-of-accomplishment/course/603d77ba9021a290acff8f54430242cc416a7dbd?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa',
+  },
+  {
+    id: 13,
+    name: 'Foundations of Business Intelligence',
+    issuer: 'Google',
+    date: '2026',
+    image: '/certifications/foundations-of-bi.jpg',
+    link: 'https://coursera.org/share/fd0c358f7994114a4bce8eb105b87356',
+  },
   {
     id: 19,
     name: 'Claude 101',
@@ -73,14 +89,6 @@ export const certs = [
     date: '2026',
     image: '/certifications/python-advanced-xomdata.jpg',
     link: 'https://xomdata.com/certificates/XA-DWBMN3',
-  },
-  {
-    id: 13,
-    name: 'Foundations of Business Intelligence',
-    issuer: 'Google',
-    date: '2026',
-    image: '/certifications/foundations-of-bi.jpg',
-    link: 'https://coursera.org/share/fd0c358f7994114a4bce8eb105b87356',
   },
   {
     id: 12,
@@ -155,14 +163,6 @@ export const certs = [
     link: 'https://www.datacamp.com/completed/statement-of-accomplishment/course/8e5a1a0ea9accd24fad972d9ff6b5d610923abdc?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa',
   },
   {
-    id: 1,
-    name: 'Financial Modelling in Excel',
-    issuer: 'DataCamp',
-    date: '2026',
-    image: '/certifications/financial-modeling-in-excel.png',
-    link: 'https://www.datacamp.com/completed/statement-of-accomplishment/course/603d77ba9021a290acff8f54430242cc416a7dbd?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa',
-  },
-  {
     id: 2,
     name: 'Assess for Success: Marketing Analytics and Measurement',
     issuer: 'Google',
@@ -185,6 +185,7 @@ const PER_PAGE = 3
 export default function Certifications() {
   const [page, setPage] = useState(0)
   const [direction, setDirection] = useState(1)
+  const reduceMotion = useReducedMotion()
 
   const totalPages = Math.ceil(certs.length / PER_PAGE)
   const visible = certs.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE)
@@ -198,7 +199,7 @@ export default function Certifications() {
    <section id="certifications" className="pf-section" style={{ position: 'relative', zIndex: 5 }}>
       {/* Header */}
       <div className="pf-section-heading">
-        <h2 className="pf-section-title" style={{ fontWeight: 700, margin: 0 }}>
+        <h2 className="pf-section-title">
           Certifications
         </h2>
         <p className="pf-section-subtitle pf-section-context">
@@ -234,7 +235,7 @@ export default function Certifications() {
               <Card
                 variants={cardVariants}
                 {...linkProps}
-                whileHover={hasLink ? { y: -6, scale: 1.02, boxShadow: 'var(--pf-shadow-hover)' } : undefined}
+                whileHover={hasLink && !reduceMotion ? { y: -6, scale: 1.02, boxShadow: 'var(--pf-shadow-hover)' } : undefined}
                 transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                 style={{
                   background: 'var(--pf-surface)',
@@ -284,8 +285,8 @@ export default function Certifications() {
           onClick={() => go(-1)}
           disabled={page === 0}
           aria-label="Previous page"
-          whileHover={page > 0 ? { scale: 1.1 } : {}}
-          whileTap={page > 0 ? { scale: 0.95 } : {}}
+          whileHover={page > 0 && !reduceMotion ? { scale: 1.1 } : {}}
+          whileTap={page > 0 && !reduceMotion ? { scale: 0.95 } : {}}
           style={{
             width: 44, height: 44, borderRadius: '50%',
             border: '1px solid var(--pf-border-strong)',
@@ -330,8 +331,8 @@ export default function Certifications() {
           onClick={() => go(1)}
           disabled={page === totalPages - 1}
           aria-label="Next page"
-          whileHover={page < totalPages - 1 ? { scale: 1.1 } : {}}
-          whileTap={page < totalPages - 1 ? { scale: 0.95 } : {}}
+          whileHover={page < totalPages - 1 && !reduceMotion ? { scale: 1.1 } : {}}
+          whileTap={page < totalPages - 1 && !reduceMotion ? { scale: 0.95 } : {}}
           style={{
             width: 44, height: 44, borderRadius: '50%',
             border: '1px solid var(--pf-border-strong)',

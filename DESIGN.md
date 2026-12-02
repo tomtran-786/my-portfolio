@@ -14,6 +14,7 @@ One family for both routes: **Source Sans 3** (`--font-portfolio`, `app/fonts.js
 | `--fs-body` | 17px | Paragraphs |
 | `--fs-lead` | 17 to 20px | Hero and section lead text |
 | `--fs-h3` | 20px | Card titles |
+| `--fs-modal-title` | 24px | Project modal titles |
 | `--fs-h2` | 32 to 48px | Section titles |
 | `--fs-display` | 36 to 60px | Reserved for hero headlines |
 
@@ -33,7 +34,7 @@ Each route has its own palette, mapped to shared role tokens so primitives work 
 | `--c-brand-deep` | `--pf-brand-deep` #003865 | `--teach-brand-deep` #ffb866 (orange chalk) |
 | `--c-ink` | `--pf-ink` #172636 | `--teach-ink` #f4f6fc (chalk) |
 | `--c-text` | `--pf-text` #404040 | `--teach-text` #dde3f3 |
-| `--c-text-2` | `--pf-text-secondary` | `--teach-text-secondary` |
+| `--c-text-2` | `--pf-text-secondary` #5a6472 (dark `#9fb0c1`) | `--teach-text-secondary` |
 | `--c-border` | `--pf-border` | `--teach-border` |
 
 Both palettes have dark-mode overrides under `html[data-color-mode='dark']`. Bright orange is a fill color only; text on light surfaces uses `--teach-brand-deep`. No gradients on text, buttons, or backgrounds. The scroll progress bar is a solid accent.
@@ -75,12 +76,20 @@ These are signature effects the owner chose to keep. They are marked with `data-
 | Effect | Where | Ignore marker |
 |---|---|---|
 | Custom cursor (dot + follower) | `app/components/Cursor.js` | (component returns null under reduced motion) |
-| Aurora blobs + hero halo | `HeroAurora.js`, `.pf-hero-halo` in `page.js` | `radial-gradient-halo soft-spotlight glassmorphism` |
+| Aurora blobs + hero halo | `HeroAurora.js`, `.pf-hero-halo` in `page.js` | `radial-gradient-halo soft-spotlight glassmorphism radial-spotlight-glow` |
 | Typewriter role line | `app/(portfolio)/page.js` | `decorative-blinking-cursor` |
 | 3D tilt with glare | `TiltCard.js` (Projects, Certifications) | `glassmorphism` |
 | Hover scale on hero buttons | `page.js` (framer-motion) | none needed |
 
 Modal backdrops keep a light `backdrop-filter: blur()` because it separates layers.
+
+## `/` world: portfolio
+
+- **Section order:** Hero → Stats → Projects → Experience (Timeline) → Education → Certifications → Activity → Contact → Footer. `<main>` has `id="main"`.
+- **Navigation (`SiteChrome.js`, `MobileDrawer.js`):** `<a href="#main" class="pf-skip-link">` is the first focusable element (visually hidden until `:focus-visible`, positioned above `--z-nav`). Links follow the section order (`Work`, `Timeline` (anchor `#experience`, matching the section heading), `Education`, `Certifications`, `Activity`, `Contact`, `Blog`, `Teaching ↗`), with the `.pf-nav-route` pill reserved for `Resume` (download link) and `Download resume` passed as the mobile drawer CTA. `<motion.nav>` stays mounted and animates `y` (`0` ↔ `-100%`), revealing on `onFocusCapture`.
+- **Project cards (`Projects.js`):** Neutral `.tag` primitives (single-blue palette) without per-brand rainbow colors, no cover image hover zoom, and a quiet `.pf-project-evidence` meta line (`Deck`, `GitHub`, `Dashboard`, `Live site`) below the description.
+- **Activity (`Activity.js`):** `.pf-activity-row` renders three compact panels in one row at `≥1100px` (two columns `769px–1100px`, one column `≤768px`): GitHub (identity + contribution chart), Xom Data practice (total + language/level breakdown + text-link CTA), and Chinese learning (Longest streak and Total reviews). All three share one muted `.pf-live-badge` style.
+- **Contact (`page.js`):** Closes on the primary action (`Download resume` + `Book a coffee chat`), followed by `.pf-contact-direct` with plain `mailto:` and `tel:` text links in `--fs-small` / `--c-text-2`.
 
 ## `/teaching` world: chalkboard and notebook
 

@@ -208,6 +208,12 @@ export default function MobileDrawer({ open, onClose, links, cta, theme = 'portf
               }}
             >
               {link.label}
+              {link.suffix ? (
+                <>
+                  {' '}
+                  <span aria-hidden="true">{link.suffix}</span>
+                </>
+              ) : null}
             </a>
           ))}
         </nav>
@@ -216,6 +222,7 @@ export default function MobileDrawer({ open, onClose, links, cta, theme = 'portf
           <div style={{ padding: '1rem 1.25rem 1.5rem', borderTop: `0.5px solid ${t.border}` }}>
             <a
               href={resolveHref(cta.href)}
+              download={cta.download ?? (cta.href?.endsWith('.pdf') ? '' : undefined)}
               onClick={handleLinkClick(cta)}
               tabIndex={open ? 0 : -1}
               style={{

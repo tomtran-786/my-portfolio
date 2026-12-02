@@ -45,7 +45,7 @@ export default function HeroAurora() {
   return (
     <div
       aria-hidden="true"
-      data-impeccable-ignore="radial-gradient-halo soft-spotlight glassmorphism"
+      data-impeccable-ignore="radial-gradient-halo soft-spotlight glassmorphism radial-spotlight-glow"
       style={{
         position: 'absolute',
         inset: 0,

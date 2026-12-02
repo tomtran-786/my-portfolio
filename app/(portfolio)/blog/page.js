@@ -12,7 +12,7 @@ export default async function BlogIndexPage() {
   const posts = await getAllPosts()
 
   return (
-    <main className="pf-theme">
+    <main id="main" className="pf-theme">
       <div className="pf-blog-page">
         <div className="pf-section-heading">
           <h1 className="pf-section-title" style={{ fontWeight: 700, display: 'block' }}>Blog</h1>

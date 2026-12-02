@@ -32,7 +32,7 @@ export default async function BlogPostPage({ params }) {
   }
 
   return (
-    <main className="pf-theme">
+    <main id="main" className="pf-theme">
       <article className="pf-blog-page">
         <Link href="/blog" className="pf-blog-back">
           <span aria-hidden="true">←</span> Back to Blog

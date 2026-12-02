@@ -20,14 +20,16 @@ export default function HeroLottie() {
 
   // Giữ đúng chỗ trong lúc chờ để hero không bị giật layout.
   if (!animationData) {
-    return <div style={{ width: '100%', maxWidth: 580, aspectRatio: '1 / 1' }} />
+    return <div aria-hidden="true" style={{ width: '100%', maxWidth: 580, aspectRatio: '1 / 1' }} />
   }
 
   return (
-    <Lottie
-      animationData={animationData}
-      loop={true}
-      style={{ width: '100%', maxWidth: 580, position: 'relative', zIndex: 1 }}
-    />
+    <div aria-hidden="true" style={{ width: '100%', maxWidth: 580, position: 'relative', zIndex: 1 }}>
+      <Lottie
+        animationData={animationData}
+        loop={true}
+        style={{ width: '100%' }}
+      />
+    </div>
   )
 }

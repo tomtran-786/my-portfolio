@@ -65,7 +65,7 @@ const EXPLORE = [
 const SOCIALS = [
   { icon: 'ti-brand-linkedin', href: 'https://linkedin.com/in/tran-vo-manh-tuan', label: 'LinkedIn' },
   { icon: 'ti-brand-github', href: 'https://github.com/tomtran-786', label: 'GitHub' },
-  { icon: 'ti-mail', href: 'https://mail.google.com/mail/?view=cm&to=tomtran.workcontact@gmail.com', label: 'Email' },
+  { icon: 'ti-mail', href: 'mailto:tomtran.workcontact@gmail.com', label: 'Email' },
 ]
 
 function scrollToId(e, href, isHome) {
@@ -151,19 +151,22 @@ export default function Footer() {
               Download resume ↓
             </a>
             <div style={{ display: 'flex', gap: 10 }}>
-              {SOCIALS.map((so) => (
-                <a
-                  key={so.icon}
-                  href={so.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={so.label}
-                  className="pf-footer-social"
-                  style={s.social}
-                >
-                  <i className={`ti ${so.icon}`} aria-hidden="true" />
-                </a>
-              ))}
+              {SOCIALS.map((so) => {
+                const isExternal = so.href.startsWith('http')
+                return (
+                  <a
+                    key={so.icon}
+                    href={so.href}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noreferrer' : undefined}
+                    aria-label={so.label}
+                    className="pf-footer-social"
+                    style={s.social}
+                  >
+                    <i className={`ti ${so.icon}`} aria-hidden="true" />
+                  </a>
+                )
+              })}
             </div>
           </div>
         </div>

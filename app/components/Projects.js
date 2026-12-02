@@ -13,30 +13,40 @@ import useFocusTrap from '../hooks/useFocusTrap'
 const ENTER_EASE = [0.22, 1, 0.36, 1]
 const MAX_CARD_TAGS = 3
 
-// Map tool → màu + icon
-const toolStyle = {
-  'Stata':           { color: '#1a5276', bg: '#d6eaf8', logo: '/logos/stata.svg' },
-  'Python':          { color: '#3572A5', bg: '#e8f0fe', logo: '/logos/python.svg' },
-  'Excel':           { color: '#217346', bg: '#d5f5e3', logo: '/logos/excel.svg' },
-  'Looker Studio':   { color: '#4285F4', bg: '#e8f0fe', logo: '/logos/looker.svg' },
-  'NotebookLM':      { color: '#ea4335', bg: '#fce8e6', logo: '/logos/notebooklm.svg' },
-  'Gemini':          { color: '#1a73e8', bg: '#e8f0fe', logo: '/logos/gemini.svg' },
-  'Powerpoint':      { color: '#d24726', bg: '#fde9e4', logo: '/logos/powerpoint.svg' },
-  'Next.js':         { color: '#000000', bg: '#ececec', logo: '/logos/nextjs.svg' },
-  'React':           { color: '#0b7285', bg: '#e0f7fb', logo: '/logos/react.svg' },
-  'Tailwind':        { color: '#0e7490', bg: '#e0f5fa', logo: '/logos/tailwind.svg' },
-  'Prisma':          { color: '#2D3748', bg: '#e8eaed', logo: '/logos/prisma.svg' },
-  'Supabase':        { color: '#1c7a4d', bg: '#e3f7ed', logo: '/logos/supabase.svg' },
-  'TypeScript':      { color: '#3178C6', bg: '#e3eefa', logo: '/logos/typescript.svg' },
-  'Tavily':          { color: '#0b6e99', bg: '#e1f1f8' },
+const toolLogos = {
+  'Stata': '/logos/stata.svg',
+  'Python': '/logos/python.svg',
+  'Excel': '/logos/excel.svg',
+  'Looker Studio': '/logos/looker.svg',
+  'NotebookLM': '/logos/notebooklm.svg',
+  'Gemini': '/logos/gemini.svg',
+  'Powerpoint': '/logos/powerpoint.svg',
+  'Next.js': '/logos/nextjs.svg',
+  'React': '/logos/react.svg',
+  'Tailwind': '/logos/tailwind.svg',
+  'Prisma': '/logos/prisma.svg',
+  'Supabase': '/logos/supabase.svg',
+  'TypeScript': '/logos/typescript.svg',
 }
-const getToolStyle = (tag) => toolStyle[tag] || { color: 'var(--pf-brand)', bg: 'var(--pf-brand-soft)' }
+
+function evidenceLabel(url) {
+  if (!url) return null
+  if (url.includes('drive.google.com') || url.includes('docs.google.com')) return 'Deck'
+  if (url.includes('github.com')) return 'GitHub'
+  if (url.includes('datastudio.google.com') || url.includes('lookerstudio.google.com')) return 'Dashboard'
+  return 'Live site'
+}
+
+function evidenceFor(proj) {
+  return [...new Set([proj.link, proj.githubLink, proj.dashboardLink].map(evidenceLabel).filter(Boolean))]
+}
 
 export const projects = [
   {
     id: 1,
     category: 'Investment Analysis',
     featured: true,
+    mark: 'Recommended for AGBA 2026 Proceedings',
     title: 'Unpacking the "Black Box": The Multidimensional Impact of Institutional Quality on Bilateral Services Trade',
     desc: 'This paper examines the impact of institutional quality and cultural distance on global services trade within a gravity model framework.',
     image: "/projects/research.png",
@@ -47,7 +57,7 @@ export const projects = [
   {
     id: 2,
     category: 'Market Research',
-    title: 'Mindflow - Market Analysis',
+    title: 'Mindflow: Market Analysis',
     desc: 'Competitive landscape study with customer segmentation and growth projections.',
     image: "/projects/mindflow.png",
     highlights: ['Customer segmentation', 'Growth projections', 'Competitive landscape', 'Business Model Analysis', 'Cost-Benefit Analysis'],
@@ -69,7 +79,7 @@ export const projects = [
   {
     id: 4,
     category: 'Market Research',
-    title: 'SME Lending and Transational Data as a moat',
+    title: 'SME Lending and Transactional Data as a moat',
     desc: 'A deep landscape and competitor analysis adopted from a VNG assignment during my job application as a Strategic Finance Intern.',
     image: '/projects/vng.jpg',
     highlights: ['Landscape Analysis', 'Competitor Analysis', 'Credit lending'],
@@ -80,7 +90,7 @@ export const projects = [
     id: 5,
     category: 'Consulting Case',
     title: 'Cosmo Launch: Winning Sensory-First Premium',
-    desc: 'A data-driven NPD launch plan for Cosmo - a sensory -first premium product in 2026 adopted from a Unilever assignment during my job application as a CSP Planning Intern.',
+    desc: 'A data-driven NPD launch plan for Cosmo, a sensory-first premium product in 2026 adopted from a Unilever assignment during my job application as a CSP Planning Intern.',
     image: '/projects/unilever.jpg',
     highlights: ['Landscape Analysis', 'Competitor Analysis', 'Product Launch Strategy'],
     tags: ['NotebookLM', 'Powerpoint'],
@@ -89,7 +99,7 @@ export const projects = [
   {
     id: 6,
     category: 'Product Management',
-    title: 'Chemistery — Chemistry Course Platform',
+    title: 'Chemistery: Chemistry Course Platform',
     desc: 'An e-learning platform I built end to end for a chemistry instructor preparing students for the national gifted student exam. I designed and set up the database, built the site, and shipped the payment and checkout flow.',
     image: '/projects/chemistery.png',
     highlights: ['Database design', 'Payment & checkout', 'Course catalog', 'Order management'],
@@ -180,15 +190,23 @@ export const projects = [
 const FEATURED = 'Featured'
 const categoryList = [FEATURED,'Investment Analysis', 'Market Research', 'Data Analysis', 'Consulting Case', 'Product Management', 'Learning']
 
-// Tag công cụ: màu riêng theo hãng, dùng chung cho card và modal.
+// Tag công cụ: dùng primitive .tag chung (một sắc xanh), giữ logo nhỏ nếu có.
 function ToolTag({ tag }) {
-  const { color, bg, logo } = getToolStyle(tag)
+  const logo = toolLogos[tag]
   return (
-    // Màu hãng gốc quá nhạt trên nền pastel (Looker 3.1:1), pha thêm đen để
-    // chữ đạt 4.5:1 mà vẫn giữ sắc của hãng.
-    <span className="tag" style={{ background: bg, color: `color-mix(in srgb, ${color} 72%, #000)` }}>
+    <span className="tag">
       {logo && <Image src={logo} alt="" width={14} height={14} style={{ objectFit: 'contain' }} />}
       {tag}
+    </span>
+  )
+}
+
+// Nhãn thành tựu của dự án (project.mark), chỉ hiện khi dự án có.
+function ProjectMark({ mark }) {
+  return (
+    <span className="tag pf-project-mark">
+      <i className="ti ti-award" aria-hidden="true" />
+      {mark}
     </span>
   )
 }
@@ -196,6 +214,7 @@ function ToolTag({ tag }) {
 // Card với hover state nội bộ
 function ProjectCard({ proj, index, onClick }) {
   const [hovered, setHovered] = useState(false)
+  const evidence = evidenceFor(proj)
 
   return (
     <TiltCard style={{ height: '100%' }}>
@@ -214,7 +233,7 @@ function ProjectCard({ proj, index, onClick }) {
       role="button"
       tabIndex={0}
       aria-haspopup="dialog"
-      aria-label={`View details for ${proj.title}`}
+      aria-label={`View details for ${proj.title}${proj.mark ? `. ${proj.mark}` : ''}`}
       className="pf-project-card"
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
@@ -249,11 +268,7 @@ function ProjectCard({ proj, index, onClick }) {
           // .pf-card-grid sập về 1 cột ở <=768px nên card rộng ~100vw; để nguyên
           // 33vw thì trình duyệt tải bản nhỏ hơn 3 lần khung thật -> ảnh mờ.
           sizes="(max-width: 768px) 100vw, 33vw"
-          style={{
-            objectFit: 'cover',
-            transform: hovered ? 'scale(1.10)' : 'scale(1)',
-            transition: 'transform 0.5s ease',
-          }}
+          style={{ objectFit: 'cover' }}
         />
         <div style={{
           position: 'absolute', top: 12, left: 12,
@@ -266,9 +281,11 @@ function ProjectCard({ proj, index, onClick }) {
 
       {/* Content */}
       <div style={{ padding: '1rem 1.2rem 1.2rem', display: 'flex', flex: 1, flexDirection: 'column' }}>
-        {/* Title đổi màu tím khi hover */}
+        {proj.mark && <ProjectMark mark={proj.mark} />}
+
+        {/* Title đổi màu xanh brand khi hover */}
         <h3 style={{
-          fontSize: '1.125rem', fontWeight: 700,
+          fontSize: 'var(--fs-h3)', fontWeight: 700,
           color: hovered ? 'var(--pf-brand)' : 'var(--pf-ink)',
           marginBottom: '0.5rem',
           lineHeight: 1.4,
@@ -277,15 +294,22 @@ function ProjectCard({ proj, index, onClick }) {
           {proj.title}
         </h3>
 
-        <p style={{ fontSize: 'var(--fs-small)', color: 'var(--pf-text-secondary)', lineHeight: 1.6, marginBottom: '1rem' }}>
+        <p style={{ fontSize: 'var(--fs-small)', color: 'var(--pf-text-secondary)', lineHeight: 1.6, marginBottom: '0.6rem' }}>
           {proj.desc}
         </p>
 
-        {/* Tags với màu riêng */}
+        {evidence.length > 0 && (
+          <p className="pf-project-evidence">
+            <i className="ti ti-file-check" aria-hidden="true" />
+            <span>{evidence.join(' · ')}</span>
+          </p>
+        )}
+
+        {/* Tags với primitive .tag */}
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 'auto' }}>
           {proj.tags.slice(0, MAX_CARD_TAGS).map(tag => <ToolTag key={tag} tag={tag} />)}
           {proj.tags.length > MAX_CARD_TAGS && (
-            <span className="tag" style={{ background: 'var(--pf-bg-soft)', color: 'var(--pf-text-secondary)' }}>
+            <span className="tag">
               +{proj.tags.length - MAX_CARD_TAGS}
             </span>
           )}
@@ -345,11 +369,11 @@ export default function Projects() {
 
       {/* Header */}
       <div className="pf-section-heading">
-        <h2 className="pf-section-title" style={{ fontWeight: 700, margin: 0 }}>
-          My Works
+        <h2 className="pf-section-title">
+          My work
         </h2>
-        <p className="pf-section-subtitle pf-section-context" style={{ fontWeight: 500 }}>
-          What I do at 2 AM on a Saturday
+        <p className="pf-section-subtitle pf-section-context">
+          Investment analysis, market research, and data projects, each with its deck, dashboard, or code
         </p>
       </div>
 
@@ -434,15 +458,18 @@ export default function Projects() {
 
               {/* Modal content */}
               <div style={{ padding: '1.5rem 2rem 2rem' }}>
-                <div style={{
-                  display: 'inline-block', background: 'var(--pf-brand)', color: 'var(--pf-on-brand)',
-                  fontSize: 'var(--fs-label)', fontWeight: 600, padding: '2px 10px',
-                  borderRadius: 'var(--r-sm)', marginBottom: '0.8rem',
-                }}>
-                  {selected.category}
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: '0.8rem' }}>
+                  <div style={{
+                    background: 'var(--pf-brand)', color: 'var(--pf-on-brand)',
+                    fontSize: 'var(--fs-label)', fontWeight: 600, padding: '2px 10px',
+                    borderRadius: 'var(--r-sm)',
+                  }}>
+                    {selected.category}
+                  </div>
+                  {selected.mark && <ProjectMark mark={selected.mark} />}
                 </div>
 
-                <h3 style={{ fontSize: 24, fontWeight: 700, color: 'var(--pf-ink)', marginBottom: '0.6rem', lineHeight: 1.4 }}>
+                <h3 style={{ fontSize: 'var(--fs-modal-title)', fontWeight: 700, color: 'var(--pf-ink)', marginBottom: '0.6rem', lineHeight: 1.4 }}>
                   {selected.title}
                 </h3>
                 <p style={{ fontSize: 'var(--fs-body)', color: 'var(--pf-text)', lineHeight: 1.65, marginBottom: '1.5rem' }}>

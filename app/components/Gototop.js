@@ -33,7 +33,7 @@ export default function GoToTop() {
             color: 'var(--pf-on-brand)', fontSize: 18, boxShadow: 'var(--pf-shadow-card)'
           }}
         >
-          <i className="ti ti-arrow-up" />
+          <i className="ti ti-arrow-up" aria-hidden="true" />
         </motion.button>
       )}
     </AnimatePresence>

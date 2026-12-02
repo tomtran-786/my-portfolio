@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Cursor from '@/app/components/Cursor'
@@ -9,16 +9,21 @@ import MobileDrawer from '@/app/components/MobileDrawer'
 import ThemeToggle from '@/app/components/ThemeToggle'
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home' },
   { label: 'Work', href: '#projects' },
-  { label: 'Activity', href: '#activity' },
   { label: 'Timeline', href: '#experience' },
   { label: 'Education', href: '#education' },
   { label: 'Certifications', href: '#certifications' },
+  { label: 'Activity', href: '#activity' },
   { label: 'Contact', href: '#contact' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Teaching', href: '/teaching' },
+  { label: 'Teaching', href: '/teaching', suffix: '↗' },
 ]
+
+const RESUME_CTA = {
+  label: 'Download resume',
+  href: '/documents/resume-tran-vo-manh-tuan.pdf',
+  download: 'Resume_Tran_Vo_Manh_Tuan.pdf',
+}
 
 // Shared nav + progress bar + cursor for every page in the (portfolio) route
 // group, not just the homepage — extracted so /blog and /blog/[slug] get the
@@ -26,6 +31,7 @@ const NAV_LINKS = [
 export default function SiteChrome() {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30 })
+  const reduceMotion = useReducedMotion()
   const [navVisible, setNavVisible] = useState(true)
   const [menuOpen, setMenuOpen] = useState(false)
   const lastY = useRef(0)
@@ -50,6 +56,10 @@ export default function SiteChrome() {
 
   return (
     <>
+      <a href="#main" className="pf-skip-link">
+        Skip to content
+      </a>
+
       {/* SCROLL PROGRESS BAR */}
       <motion.div
         style={{
@@ -63,62 +73,63 @@ export default function SiteChrome() {
       <Cursor />
 
       {/* NAV */}
-      <AnimatePresence>
-        {navVisible && (
-          <motion.nav
-            className="pf-nav"
-            aria-label="Primary navigation"
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -24 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            style={{
-              borderBottom: '1px solid var(--pf-border)',
-              position: 'fixed', top: 0, left: 0, right: 0, zIndex: 'var(--z-nav)',
-              background: 'var(--pf-nav-bg)', backdropFilter: 'blur(14px)',
-              boxShadow: 'var(--pf-nav-shadow)'
-            }}
+      <motion.nav
+        className="pf-nav"
+        aria-label="Primary navigation"
+        initial={false}
+        animate={{ y: navVisible ? 0 : '-100%' }}
+        transition={{ duration: reduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+        onFocusCapture={() => setNavVisible(true)}
+        style={{
+          borderBottom: '1px solid var(--pf-border)',
+          position: 'fixed', top: 0, left: 0, right: 0, zIndex: 'var(--z-nav)',
+          background: 'var(--pf-nav-bg)', backdropFilter: 'blur(14px)',
+          boxShadow: 'var(--pf-nav-shadow)'
+        }}
+      >
+        <Link
+          href="/"
+          style={{ fontFamily: 'var(--font-portfolio)', fontSize: 20, fontWeight: 700, color: 'var(--pf-brand)', textDecoration: 'none' }}
+        >
+          &lt;tomtran/&gt;
+        </Link>
+        <div className="pf-nav-links">
+          {NAV_LINKS.map(({ label, href, suffix }) => (
+            <NavLink key={label} href={href} label={label} suffix={suffix} />
+          ))}
+        </div>
+        <div className="pf-nav-actions">
+          <a
+            className="pf-nav-route"
+            href={RESUME_CTA.href}
+            download={RESUME_CTA.download}
           >
-            <Link
-              href="/"
-              style={{ fontFamily: 'var(--font-portfolio)', fontSize: 20, fontWeight: 700, color: 'var(--pf-brand)', textDecoration: 'none' }}
-            >
-              &lt;tomtran/&gt;
-            </Link>
-            <div className="pf-nav-links">
-              {NAV_LINKS.slice(0, -1).map(({ label, href }) => (
-                <NavLink key={label} href={href} label={label} />
-              ))}
-            </div>
-            <div className="pf-nav-actions">
-              <a className="pf-nav-route" href="/teaching">
-                Teaching <span aria-hidden="true">↗</span>
-              </a>
-              <ThemeToggle />
-              <button
-                className="pf-nav-burger"
-                type="button"
-                aria-label="Open menu"
-                aria-expanded={menuOpen}
-                onClick={() => setMenuOpen(true)}
-              >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" strokeWidth="2.2"
-                  strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <line x1="4" y1="7" x2="20" y2="7" />
-                  <line x1="4" y1="12" x2="20" y2="12" />
-                  <line x1="4" y1="17" x2="20" y2="17" />
-                </svg>
-              </button>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+            <i className="ti ti-download" aria-hidden="true" /> Resume
+          </a>
+          <ThemeToggle />
+          <button
+            className="pf-nav-burger"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(true)}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth="2.2"
+              strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </motion.nav>
 
       <MobileDrawer
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         links={NAV_LINKS}
+        cta={RESUME_CTA}
         theme="portfolio"
       />
     </>

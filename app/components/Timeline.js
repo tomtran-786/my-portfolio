@@ -13,15 +13,10 @@ export default function Timeline() {
     >
       {/* Header */}
       <div className="pf-section-heading">
-        <h2 className="pf-section-title" style={{
-          fontWeight: 700,
-          margin: 0,
-        }}>
+        <h2 className="pf-section-title">
           Timeline
         </h2>
-        <p className="pf-section-subtitle pf-section-context" style={{
-          fontWeight: 500,
-        }}>
+        <p className="pf-section-subtitle pf-section-context">
           Recent roles in data analysis, research, and marketing
         </p>
       </div>
@@ -70,16 +65,8 @@ export default function Timeline() {
               </div>
 
               {/* Center Node */}
-              <div className="pf-timeline-node" style={{ gridColumn: 2, gridRow: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                <div style={{
-                  width: 18, height: 18,
-                  borderRadius: '50%',
-                  border: '3px solid var(--pf-accent)',
-                  background: 'var(--pf-surface)',
-                  boxShadow: '0 0 0 5px var(--pf-accent-soft)',
-                  flexShrink: 0,
-                  zIndex: 2
-                }} />
+              <div className="pf-timeline-node">
+                <div className="pf-timeline-dot" />
               </div>
 
               {/* Media slot */}
@@ -115,33 +102,19 @@ function TextBlock({ exp, align }) {
       maxWidth: 460,
     }}>
       {/* Date */}
-      <span style={{
-        fontSize: 18,
-        fontWeight: 700,
-        color: 'var(--pf-brand)',
-        marginBottom: '0.5rem',
-      }}>
+      <span className="pf-timeline-date">
         {exp.date}
       </span>
 
       {/* Title + Company */}
-      <h3 style={{
-        fontSize: '1.375rem',
-        fontWeight: 700,
-        color: 'var(--pf-ink)',
-        margin: '0 0 0.75rem',
-        lineHeight: 1.35,
-      }}>
-        {exp.title}{' - '}
-        <span style={{
-          textDecoration: 'underline',
-          textDecorationColor: 'var(--pf-accent)',
-          textUnderlineOffset: 5,
-          textDecorationThickness: 2,
-        }}>
+      <div className="pf-timeline-title-group">
+        <h3 className="pf-timeline-role">
+          {exp.title}
+        </h3>
+        <p className="pf-timeline-company">
           {exp.company}
-        </span>
-      </h3>
+        </p>
+      </div>
 
       {/* Description */}
       <p style={{

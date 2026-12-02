@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 
-export default function NavLink({ href, label }) {
+export default function NavLink({ href, label, suffix }) {
   const pathname = usePathname()
   const isAnchor = href.startsWith('#')
   // Anchors only resolve to an element on the homepage. Elsewhere (e.g. /blog),
@@ -38,6 +38,12 @@ export default function NavLink({ href, label }) {
       transition={{ duration: 0.2 }}
     >
       {label}
+      {suffix ? (
+        <>
+          {' '}
+          <span aria-hidden="true">{suffix}</span>
+        </>
+      ) : null}
       <motion.div
         variants={{
           initial: { width: '0%' },

@@ -17,18 +17,35 @@ import HeroAurora from '@/app/components/HeroAurora'
 const HeroLottie = dynamic(() => import('@/app/components/HeroLottie'), { ssr: false })
 
 const ROLES = [
-  'Finance & Investment Analysis',
-  'Data-Driven Strategy',
-  'Python & SQL Modeling',
-  'Business Intelligence',
+  'Finance and investment analysis',
+  'Recommended for AGBA Proceedings',
+  'Data-driven strategy',
+  'Python and SQL modeling',
+  'Business intelligence',
 ]
+
+const RESUME_CTA = {
+  href: '/documents/resume-tran-vo-manh-tuan.pdf',
+  download: 'Resume_Tran_Vo_Manh_Tuan.pdf',
+  label: 'Download resume',
+}
+
+const COFFEE_CTA = {
+  href: 'https://calendly.com/tomtran-workcontact',
+  label: 'Book a coffee chat',
+}
+
+const EMAIL_ADDRESS = 'tomtran.workcontact@gmail.com'
+const EMAIL_HREF = `mailto:${EMAIL_ADDRESS}`
+const PHONE_DISPLAY = '(+84) 398 434 620'
+const PHONE_HREF = 'tel:+84398434620'
 
 const SOCIAL_LINKS = [
   // Nội dung thẻ chỉ là icon-font, không có text nào -> thiếu aria-label thì
   // trình đọc màn hình chỉ đọc được URL thô. Footer.js đã làm đúng như vậy.
   { icon: 'ti-brand-linkedin', href: 'https://linkedin.com/in/tran-vo-manh-tuan', label: 'LinkedIn' },
   { icon: 'ti-brand-github', href: 'https://github.com/tomtran-786', label: 'GitHub' },
-  { icon: 'ti-mail', href: 'https://mail.google.com/mail/?view=cm&to=tomtran.workcontact@gmail.com', label: 'Email' },
+  { icon: 'ti-mail', href: EMAIL_HREF, label: 'Email' },
 ]
 
 // Hover scale + spring là hiệu ứng giữ lại có chủ đích (xem DESIGN.md).
@@ -68,7 +85,7 @@ export default function Portfolio() {
   const issuers = [...new Set(certs.map(cert => cert.issuer))]
 
   return (
-    <main className="pf-theme">
+    <main id="main" className="pf-theme">
       {/* HERO */}
       <section id="home" className="pf-hero">
         <HeroAurora />
@@ -84,16 +101,19 @@ export default function Portfolio() {
 
           <p className="pf-hero-role" data-impeccable-ignore="decorative-blinking-cursor">
             <span aria-hidden="true" style={{ color: 'var(--pf-link)' }}>{'// '}</span>
-            {reduceMotion ? (
-              <span>{ROLES[0]}</span>
-            ) : (
-              <TypeAnimation
-                sequence={ROLES.flatMap(role => [role, 2000])}
-                wrapper="span"
-                speed={50}
-                repeat={Infinity}
-              />
-            )}
+            <span aria-hidden="true">
+              {reduceMotion ? (
+                <span>{ROLES[0]}</span>
+              ) : (
+                <TypeAnimation
+                  sequence={ROLES.flatMap(role => [role, 2000])}
+                  wrapper="span"
+                  speed={50}
+                  repeat={Infinity}
+                />
+              )}
+            </span>
+            <span className="pf-sr-only">{ROLES.join(', ')}</span>
           </p>
 
           <p className="pf-hero-lead">
@@ -104,22 +124,22 @@ export default function Portfolio() {
           <div className="pf-hero-ctas">
             <motion.a
               className="btn btn--primary"
-              href="/documents/resume-tran-vo-manh-tuan.pdf"
-              download="Resume_Tran_Vo_Manh_Tuan.pdf"
+              href={RESUME_CTA.href}
+              download={RESUME_CTA.download}
               {...hover}
               transition={SPRING}
             >
-              <i className="ti ti-download" aria-hidden="true" /> Download resume
+              <i className="ti ti-download" aria-hidden="true" /> {RESUME_CTA.label}
             </motion.a>
             <motion.a
               className="btn btn--secondary"
-              href="https://calendly.com/tomtran-workcontact"
+              href={COFFEE_CTA.href}
               target="_blank"
               rel="noreferrer"
               {...hover}
               transition={SPRING}
             >
-              <i className="ti ti-coffee" aria-hidden="true" /> Book a coffee chat
+              <i className="ti ti-coffee" aria-hidden="true" /> {COFFEE_CTA.label}
             </motion.a>
           </div>
 
@@ -129,20 +149,23 @@ export default function Portfolio() {
               Open to internships and graduate roles
             </p>
             <div className="pf-hero-social">
-              {SOCIAL_LINKS.map(({ icon, href, label }) => (
-                <motion.a
-                  key={icon}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                  whileHover={reduceMotion ? undefined : { y: -3 }}
-                  whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-                  transition={SPRING}
-                >
-                  <i className={`ti ${icon}`} aria-hidden="true" />
-                </motion.a>
-              ))}
+              {SOCIAL_LINKS.map(({ icon, href, label }) => {
+                const isExternal = href.startsWith('http')
+                return (
+                  <motion.a
+                    key={icon}
+                    href={href}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noreferrer' : undefined}
+                    aria-label={label}
+                    whileHover={reduceMotion ? undefined : { y: -3 }}
+                    whileTap={reduceMotion ? undefined : { scale: 0.95 }}
+                    transition={SPRING}
+                  >
+                    <i className={`ti ${icon}`} aria-hidden="true" />
+                  </motion.a>
+                )
+              })}
             </div>
           </div>
         </motion.div>
@@ -152,13 +175,12 @@ export default function Portfolio() {
           initial={{ opacity: 0, x: 32 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
-          whileHover={reduceMotion ? undefined : { scale: 1.03 }}
           className="pf-hero-art"
         >
           <div
             aria-hidden="true"
             className="pf-hero-halo"
-            data-impeccable-ignore="radial-gradient-halo soft-spotlight"
+            data-impeccable-ignore="radial-gradient-halo soft-spotlight radial-spotlight-glow"
           />
           <HeroLottie />
         </motion.div>
@@ -186,9 +208,6 @@ export default function Portfolio() {
 
       {/* PROJECTS */}
       <Projects />
-
-      {/* ACTIVITY */}
-      <Activity />
 
       {/* EXPERIENCE */}
       <Timeline />
@@ -235,6 +254,9 @@ export default function Portfolio() {
       {/* CERTIFICATIONS */}
       <Certifications />
 
+      {/* ACTIVITY */}
+      <Activity />
+
       {/* CONTACT: một heading duy nhất, không lồng card trong section */}
       <section id="contact" className="pf-section pf-contact">
         <div className="pf-section-heading">
@@ -247,16 +269,25 @@ export default function Portfolio() {
         <div className="pf-contact-btns">
           <a
             className="btn btn--primary"
-            href="https://mail.google.com/mail/?view=cm&to=tomtran.workcontact@gmail.com"
+            href={RESUME_CTA.href}
+            download={RESUME_CTA.download}
+          >
+            <i className="ti ti-download" aria-hidden="true" /> {RESUME_CTA.label}
+          </a>
+          <a
+            className="btn btn--secondary"
+            href={COFFEE_CTA.href}
             target="_blank"
             rel="noreferrer"
           >
-            <i className="ti ti-mail" aria-hidden="true" /> tomtran.workcontact@gmail.com
-          </a>
-          <a className="btn btn--secondary" href="tel:+84398434620">
-            <i className="ti ti-phone" aria-hidden="true" /> (+84) 398 434 620
+            <i className="ti ti-coffee" aria-hidden="true" /> {COFFEE_CTA.label}
           </a>
         </div>
+        <p className="pf-contact-direct">
+          <a href={EMAIL_HREF}>{EMAIL_ADDRESS}</a>
+          <span aria-hidden="true">·</span>
+          <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+        </p>
       </section>
       <Footer />
       <GoToTop />

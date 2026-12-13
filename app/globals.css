@@ -985,7 +985,7 @@ html[data-color-mode='dark'] .theme-toggle-sun {
 .pf-activity-stat-grid {
   border-block: 1px solid var(--pf-border);
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .pf-activity-stat {
@@ -1010,7 +1010,7 @@ html[data-color-mode='dark'] .theme-toggle-sun {
 
 .pf-activity-stat strong {
   color: var(--pf-ink);
-  font-size: 1.75rem;
+  font-size: clamp(1.35rem, 6vw, 1.75rem);
   font-variant-numeric: tabular-nums;
   grid-area: value;
   line-height: 1;

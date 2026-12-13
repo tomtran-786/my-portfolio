@@ -45,6 +45,7 @@ function parsePracticeStats(readme) {
 }
 
 const CHINESE_STAT_META = [
+  { key: 'currentStreak', icon: 'ti-flame', label: 'Current streak' },
   { key: 'longestStreak', icon: 'ti-trophy', label: 'Longest streak' },
   { key: 'totalReviews', icon: 'ti-repeat', label: 'Total reviews' },
 ]

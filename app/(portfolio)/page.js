@@ -19,6 +19,7 @@ const HeroLottie = dynamic(() => import('@/app/components/HeroLottie'), { ssr: f
 const ROLES = [
   'Finance and investment analysis',
   'Recommended for AGBA Proceedings',
+  'Mandarin Chinese, TOCFL B1',
   'Data-driven strategy',
   'Python and SQL modeling',
   'Business intelligence',
@@ -59,7 +60,7 @@ const EDUCATION_ENTRIES = [
     logo: '/education/ming-chuan.svg',
     degree: 'Bachelor of International Business · Minor in International Finance',
     institution: 'Ming Chuan University · Taiwan Joint Transfer Program',
-    badges: [],
+    badges: ['TOCFL B1', 'Listening 530', 'Reading 550'],
     courses: '',
     dateLabel: 'Expected 2028',
   },

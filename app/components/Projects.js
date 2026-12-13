@@ -31,7 +31,7 @@ const toolLogos = {
 
 function evidenceLabel(url) {
   if (!url) return null
-  if (url.includes('drive.google.com') || url.includes('docs.google.com')) return 'Deck'
+  if (url.includes('drive.google.com') || url.includes('docs.google.com') || url.endsWith('.pdf')) return 'Deck'
   if (url.includes('github.com')) return 'GitHub'
   if (url.includes('datastudio.google.com') || url.includes('lookerstudio.google.com')) return 'Dashboard'
   return 'Live site'
@@ -183,6 +183,17 @@ export const projects = [
     tags: ['Next.js', 'TypeScript', 'React', 'Tailwind', 'Gemini', 'Tavily'],
     link: 'https://bias-chatbot.vercel.app/',
     githubLink: 'https://github.com/tomtran-786/bias-chatbot',
+  },
+  {
+    id: 14,
+    category: 'Investment Analysis',
+    featured: true,
+    title: 'The Collapse of China Evergrande',
+    desc: "A five-person group project for an International Asset Management course on how Evergrande's default reached international portfolios. It traces the causes and the spillover into global markets, models a US$100M portfolio, reviews the public warning signs and proposes risk measures.",
+    image: '/projects/evergrande-collapse.jpg',
+    highlights: ['Credit contagion', 'Illustrative US$100M portfolio', '3333.HK volatility and beta', 'Seven early red flags', 'Country risk'],
+    tags: ['Powerpoint'],
+    link: '/documents/evergrande-collapse-group4.pdf',
   }
 ]
 

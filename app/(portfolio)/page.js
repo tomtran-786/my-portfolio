@@ -13,6 +13,7 @@ import Certifications, { certs } from '@/app/components/Certifications'
 import CountUp from '@/app/components/CountUp'
 import Footer from '@/app/components/Footer'
 import HeroAurora from '@/app/components/HeroAurora'
+import ResumeMenu from '@/app/components/ResumeMenu'
 
 const HeroLottie = dynamic(() => import('@/app/components/HeroLottie'), { ssr: false })
 
@@ -24,18 +25,6 @@ const ROLES = [
   'Python and SQL modeling',
   'Business intelligence',
 ]
-
-const RESUME_CTA = {
-  href: '/documents/resume-tran-vo-manh-tuan.pdf',
-  download: 'Resume_Tran_Vo_Manh_Tuan.pdf',
-  label: 'Download resume',
-}
-
-const RESUME_ZH = {
-  href: '/documents/resume-tran-vo-manh-tuan-zh.pdf',
-  download: 'Resume_Tran_Vo_Manh_Tuan_ZH.pdf',
-  label: '中文履歷',
-}
 
 const COFFEE_CTA = {
   href: 'https://calendly.com/tomtran-workcontact',
@@ -129,15 +118,12 @@ export default function Portfolio() {
           </p>
 
           <div className="pf-hero-ctas">
-            <motion.a
-              className="btn btn--primary"
-              href={RESUME_CTA.href}
-              download={RESUME_CTA.download}
+            <ResumeMenu
+              label="Download resume"
+              triggerClassName="btn btn--primary"
               {...hover}
               transition={SPRING}
-            >
-              <i className="ti ti-download" aria-hidden="true" /> {RESUME_CTA.label}
-            </motion.a>
+            />
             <motion.a
               className="btn btn--secondary"
               href={COFFEE_CTA.href}
@@ -274,13 +260,7 @@ export default function Portfolio() {
           </p>
         </div>
         <div className="pf-contact-btns">
-          <a
-            className="btn btn--primary"
-            href={RESUME_CTA.href}
-            download={RESUME_CTA.download}
-          >
-            <i className="ti ti-download" aria-hidden="true" /> {RESUME_CTA.label}
-          </a>
+          <ResumeMenu label="Download resume" triggerClassName="btn btn--primary" />
           <a
             className="btn btn--secondary"
             href={COFFEE_CTA.href}
@@ -294,10 +274,6 @@ export default function Portfolio() {
           <a href={EMAIL_HREF}>{EMAIL_ADDRESS}</a>
           <span aria-hidden="true">·</span>
           <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
-          <span aria-hidden="true">·</span>
-          <a href={RESUME_ZH.href} download={RESUME_ZH.download} lang="zh-Hant">
-            {RESUME_ZH.label}
-          </a>
         </p>
       </section>
       <Footer />

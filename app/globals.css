@@ -687,6 +687,7 @@ html[data-color-mode='dark'] .theme-toggle-sun {
 
 .pf-nav-route {
   align-items: center;
+  background: transparent;
   border: 1px solid var(--pf-border-strong);
   border-radius: var(--r-pill);
   color: var(--pf-brand-deep);
@@ -1342,6 +1343,63 @@ html[data-color-mode='dark'] .pf-contribution-image {
   gap: var(--sp-3);
 }
 
+/* Nút tải CV + danh sách chọn ngôn ngữ (ResumeMenu.js) */
+.pf-resume-menu {
+  display: inline-flex;
+  position: relative;
+}
+
+.pf-resume-menu > button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.pf-resume-menu-list {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--pf-shadow-hover);
+  left: 0;
+  list-style: none;
+  margin: 0;
+  min-width: max(100%, 12rem);
+  padding: var(--sp-1);
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  z-index: var(--z-gototop);
+}
+
+.pf-nav-actions .pf-resume-menu-list {
+  left: auto;
+  right: 0;
+}
+
+.pf-resume-menu-list a {
+  align-items: center;
+  border-radius: var(--r-sm);
+  color: var(--pf-ink);
+  display: flex;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  gap: var(--sp-4);
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pf-resume-menu-list a span {
+  color: var(--pf-text-secondary);
+  font-size: var(--fs-label);
+  font-weight: 400;
+}
+
+.pf-resume-menu-list a:hover,
+.pf-resume-menu-list a:focus-visible {
+  background: var(--pf-brand-soft);
+}
+
 .pf-contact-direct {
   color: var(--c-text-2);
   display: flex;
@@ -1384,7 +1442,7 @@ html[data-color-mode='dark'] .pf-contribution-image {
     flex-direction: column;
   }
 
-  .pf-hero-ctas a {
+  .pf-hero-ctas .btn {
     flex: none;
     min-height: 46px;
     white-space: nowrap;

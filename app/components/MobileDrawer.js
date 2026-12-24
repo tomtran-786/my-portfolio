@@ -219,28 +219,41 @@ export default function MobileDrawer({ open, onClose, links, cta, theme = 'portf
         </nav>
 
         {cta && (
-          <div style={{ padding: '1rem 1.25rem 1.5rem', borderTop: `0.5px solid ${t.border}` }}>
-            <a
-              href={resolveHref(cta.href)}
-              download={cta.download ?? (cta.href?.endsWith('.pdf') ? '' : undefined)}
-              onClick={handleLinkClick(cta)}
-              tabIndex={open ? 0 : -1}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: t.ctaBg,
-                color: t.ctaColor,
-                textDecoration: 'none',
-                padding: '0.9rem 1.25rem',
-                borderRadius: 9999,
-                fontSize: '1rem',
-                fontWeight: 600,
-                boxShadow: theme === 'teaching' ? 'var(--teach-shadow-hover)' : 'var(--pf-shadow-hover)',
-              }}
-            >
-              {cta.label}
-            </a>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 10,
+              padding: '1rem 1.25rem 1.5rem',
+              borderTop: `0.5px solid ${t.border}`,
+            }}
+          >
+            {[cta].flat().map((item, index) => (
+              <a
+                key={item.href}
+                href={resolveHref(item.href)}
+                download={item.download ?? (item.href?.endsWith('.pdf') ? '' : undefined)}
+                lang={item.lang}
+                onClick={handleLinkClick(item)}
+                tabIndex={open ? 0 : -1}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  background: index === 0 ? t.ctaBg : 'transparent',
+                  border: `1px solid ${index === 0 ? 'transparent' : t.border}`,
+                  color: index === 0 ? t.ctaColor : t.accent,
+                  textDecoration: 'none',
+                  padding: '0.9rem 1.25rem',
+                  borderRadius: 9999,
+                  fontSize: '1rem',
+                  fontWeight: 600,
+                  boxShadow: index > 0 ? 'none' : theme === 'teaching' ? 'var(--teach-shadow-hover)' : 'var(--pf-shadow-hover)',
+                }}
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
         )}
       </aside>

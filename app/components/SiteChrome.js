@@ -6,6 +6,7 @@ import Link from 'next/link'
 import Cursor from '@/app/components/Cursor'
 import NavLink from '@/app/components/NavLink'
 import MobileDrawer from '@/app/components/MobileDrawer'
+import ResumeMenu, { RESUMES } from '@/app/components/ResumeMenu'
 import ThemeToggle from '@/app/components/ThemeToggle'
 
 const NAV_LINKS = [
@@ -18,12 +19,6 @@ const NAV_LINKS = [
   { label: 'Blog', href: '/blog' },
   { label: 'Teaching', href: '/teaching', suffix: '↗' },
 ]
-
-const RESUME_CTA = {
-  label: 'Download resume',
-  href: '/documents/resume-tran-vo-manh-tuan.pdf',
-  download: 'Resume_Tran_Vo_Manh_Tuan.pdf',
-}
 
 // Shared nav + progress bar + cursor for every page in the (portfolio) route
 // group, not just the homepage — extracted so /blog and /blog/[slug] get the
@@ -99,13 +94,7 @@ export default function SiteChrome() {
           ))}
         </div>
         <div className="pf-nav-actions">
-          <a
-            className="pf-nav-route"
-            href={RESUME_CTA.href}
-            download={RESUME_CTA.download}
-          >
-            <i className="ti ti-download" aria-hidden="true" /> Resume
-          </a>
+          <ResumeMenu label="Resume" triggerClassName="pf-nav-route" />
           <ThemeToggle />
           <button
             className="pf-nav-burger"
@@ -129,7 +118,7 @@ export default function SiteChrome() {
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         links={NAV_LINKS}
-        cta={RESUME_CTA}
+        cta={RESUMES}
         theme="portfolio"
       />
     </>

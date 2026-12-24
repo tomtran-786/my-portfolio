@@ -10,6 +10,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { RESUMES } from '@/app/components/ResumeMenu'
 
 const s = {
   heading: {
@@ -143,21 +144,19 @@ export default function Footer() {
             >
               Book a coffee chat ↗
             </a>
-            <a
-              href="/documents/resume-tran-vo-manh-tuan.pdf"
-              download="Resume_Tran_Vo_Manh_Tuan.pdf"
-              style={s.link}
-            >
-              Download resume ↓
-            </a>
-            <a
-              href="/documents/resume-tran-vo-manh-tuan-zh.pdf"
-              download="Resume_Tran_Vo_Manh_Tuan_ZH.pdf"
-              lang="zh-Hant"
-              style={{ ...s.link, marginBottom: '0.75rem' }}
-            >
-              下載中文履歷 ↓
-            </a>
+            <div style={{ marginBottom: '0.75rem' }}>
+              {RESUMES.map((resume) => (
+                <a
+                  key={resume.lang}
+                  href={resume.href}
+                  download={resume.download}
+                  lang={resume.lang}
+                  style={s.link}
+                >
+                  {resume.label} ↓
+                </a>
+              ))}
+            </div>
             <div style={{ display: 'flex', gap: 10 }}>
               {SOCIALS.map((so) => {
                 const isExternal = so.href.startsWith('http')

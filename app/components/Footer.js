@@ -95,7 +95,7 @@ export default function Footer() {
             <p style={s.muted}>
               Bachelor of International Business
               <br />
-              Foreign Trade University · Ho Chi Minh City
+              Ming Chuan University · Taiwan
             </p>
           </div>
 

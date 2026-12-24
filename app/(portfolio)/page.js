@@ -31,6 +31,12 @@ const RESUME_CTA = {
   label: 'Download resume',
 }
 
+const RESUME_ZH = {
+  href: '/documents/resume-tran-vo-manh-tuan-zh.pdf',
+  download: 'Resume_Tran_Vo_Manh_Tuan_ZH.pdf',
+  label: '中文履歷',
+}
+
 const COFFEE_CTA = {
   href: 'https://calendly.com/tomtran-workcontact',
   label: 'Book a coffee chat',
@@ -288,6 +294,10 @@ export default function Portfolio() {
           <a href={EMAIL_HREF}>{EMAIL_ADDRESS}</a>
           <span aria-hidden="true">·</span>
           <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+          <span aria-hidden="true">·</span>
+          <a href={RESUME_ZH.href} download={RESUME_ZH.download} lang="zh-Hant">
+            {RESUME_ZH.label}
+          </a>
         </p>
       </section>
       <Footer />

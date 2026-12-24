@@ -146,9 +146,17 @@ export default function Footer() {
             <a
               href="/documents/resume-tran-vo-manh-tuan.pdf"
               download="Resume_Tran_Vo_Manh_Tuan.pdf"
-              style={{ ...s.link, marginBottom: '0.75rem' }}
+              style={s.link}
             >
               Download resume ↓
+            </a>
+            <a
+              href="/documents/resume-tran-vo-manh-tuan-zh.pdf"
+              download="Resume_Tran_Vo_Manh_Tuan_ZH.pdf"
+              lang="zh-Hant"
+              style={{ ...s.link, marginBottom: '0.75rem' }}
+            >
+              下載中文履歷 ↓
             </a>
             <div style={{ display: 'flex', gap: 10 }}>
               {SOCIALS.map((so) => {

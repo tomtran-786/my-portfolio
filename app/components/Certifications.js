@@ -51,6 +51,15 @@ export const certs = [
     link: 'https://academy.claude.com/verify/9fd29ae4b12999cc0301964bfe3a5770',
   },
   {
+    id: 20,
+    name: 'Academic Research Ethics Education',
+    issuer: 'Taiwan AREE',
+    date: '2026',
+    image: '/certifications/research-ethics-aree.png',
+    verificationCode: 'P115066214',
+    link: 'https://ethics.moe.edu.tw/cert/queryall/?auto_submit=1&cert_sno=P115066214&student_name=TRAN%20VO%20MANH%20TUAN&site=3',
+  },
+  {
     id: 18,
     name: 'Productivity Hub',
     issuer: 'Google',
@@ -203,7 +212,7 @@ export default function Certifications() {
           Certifications
         </h2>
         <p className="pf-section-subtitle pf-section-context">
-          Courses and credentials from Google, DataCamp, Xóm Data Academy, and Claude Academy
+          Courses and credentials from Google, DataCamp, Xóm Data Academy, Claude Academy, and Taiwan AREE
         </p>
       </div>
 

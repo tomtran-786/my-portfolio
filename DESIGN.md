@@ -80,6 +80,7 @@ These are signature effects the owner chose to keep. They are marked with `data-
 | Typewriter role line | `app/(portfolio)/page.js` | `decorative-blinking-cursor` |
 | 3D tilt with glare | `TiltCard.js` (Projects, Certifications) | `glassmorphism` |
 | Hover scale on hero buttons | `page.js` (framer-motion) | none needed |
+| 3D solar eclipse theme toggle | `ThemeToggle.js`, `eclipseRenderer.js` | `radial-gradient-halo radial-spotlight-glow` |
 
 Modal backdrops keep a light `backdrop-filter: blur()` because it separates layers.
 

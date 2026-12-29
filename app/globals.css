@@ -421,38 +421,66 @@ html[data-color-mode='dark'] .teaching-body {
   font-weight: 600;
 }
 
+/* Solar eclipse theme switch (togglesergi.framer.website inspired):
+   2.13:1 stadium pill with recessed 3D canvas; ::after extends vertical
+   touch target to 46px without increasing navbar height. */
 .theme-toggle {
   align-items: center;
-  background: var(--mode-toggle-bg);
-  border: 1px solid var(--mode-toggle-border);
-  border-radius: 50%;
-  color: var(--mode-toggle-color);
+  background: #e0ddd9;
+  border: none;
+  border-radius: var(--r-pill);
   cursor: pointer;
   display: inline-flex;
   flex: 0 0 auto;
-  font-size: 1.15rem;
-  height: 40px;
+  height: 38px;
   justify-content: center;
   padding: 0;
-  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
-  width: 40px;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  width: 81px;
 }
 
-.theme-toggle:hover {
-  background: var(--mode-toggle-hover);
-  transform: translateY(-2px);
+.theme-toggle::after {
+  content: '';
+  inset: -4px 0;
+  position: absolute;
 }
 
-.theme-toggle-sun {
-  display: none;
+html[data-color-mode='dark'] .theme-toggle {
+  background: #121317;
 }
 
-html[data-color-mode='dark'] .theme-toggle-moon {
-  display: none;
+.theme-toggle-canvas {
+  border-radius: var(--r-pill);
+  display: block;
+  height: 100%;
+  pointer-events: none;
+  width: 100%;
 }
 
-html[data-color-mode='dark'] .theme-toggle-sun {
-  display: inline-block;
+.theme-toggle-vortex {
+  pointer-events: none;
+  position: fixed;
+  z-index: calc(var(--z-nav) + 20);
+}
+
+.pf-body,
+.pf-theme,
+.teaching-body,
+.teaching-theme {
+  transition: background-color 0.42s var(--ease-out), color 0.3s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-body,
+  .pf-theme,
+  .teaching-body,
+  .teaching-theme {
+    transition: none;
+  }
 }
 
 .teaching-theme {
